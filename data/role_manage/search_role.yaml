@@ -1,0 +1,17 @@
+- case_id: search_role_001
+  case_name: 查询指定角色成功_输入初始角色名称
+  case_type: positive
+  method: GET
+  url: /api/system/role/
+  headers:
+    Content-Type: application/json
+  params:
+    page: 1
+    limit: 20
+    name: "{role_name}"
+  body:
+
+  expected:
+    status_code: 200
+    code: 2000
+    msg: success

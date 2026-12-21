@@ -1,0 +1,57 @@
+- case_id: user_info_001
+  case_name: 查询系统登录用户信息成功
+  case_type: positive
+  method: GET
+  url: /api/system/user/user_info/
+  headers:
+    Content-Type: application/json
+  body:
+  
+  expected:
+    status_code: 200
+    code: 2000
+    msg: Query successful
+
+- case_id: user_info_002
+  case_name: 查询系统登录用户信息失败_认证头前缀错误
+  case_type: negtive
+  need_auth: false
+  method: GET
+  url: /api/system/user/user_info/
+  headers:
+    Content-Type: application/json
+  body:
+  
+  expected:
+    status_code: 200
+    code: 4000
+    msg: 身份认证信息未提供。
+
+- case_id: user_info_003
+  case_name: 查询系统登录用户信息失败_携带非法token
+  case_type: negative
+  need_auth: false
+  method: GET
+  url: /api/system/user/user_info/
+  headers:
+    Content-Type: application/json
+    Authorization: "JWT invalid_token_123"
+  expected:
+    status_code: 200
+    code: 401
+    msg: 
+       code: token_not_valid
+
+- case_id: user_info_004
+  case_name: 查询系统登录用户信息失败_鉴权前缀错误使用Bearer
+  case_type: negative
+  need_auth: false
+  method: GET
+  url: /api/system/user/user_info/
+  headers:
+    Content-Type: application/json
+    Authorization: "Bearer invalid_or_real_token"
+  expected:
+    status_code: 200
+    code: 4000
+    msg: 身份认证信息未提供。

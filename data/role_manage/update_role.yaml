@@ -1,0 +1,27 @@
+- case_id: update_role_001
+  case_name: 修改角色信息成功
+  case_type: positive
+  method: PUT
+  url: /api/system/role/{role_id}/
+  headers:
+    Content-Type: application/json
+  params:
+  body:
+    users: []
+    id: "{role_id}"
+    name: "{role_name}" 
+    status: "{role_status}"
+    key: "{role_key}"
+    sort: "{role_sort}"
+    modifier_name: "{role_modifier_name}"
+    creator_name: "{role_creator_name}"
+    create_datetime: "{role_create_datetime}"
+    update_datetime: "{role_update_datetime}"
+    description: "{role_description}"
+    modifier: "{role_modifier}"
+    dept_belong_id: "{role_dept_belong_id}"
+    creator: "{role_creator}"
+  expected:
+    status_code: 200
+    code: 2000
+    msg: Update successful

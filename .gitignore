@@ -1,0 +1,32 @@
+# ===== 你提供的基础忽略项 =====
+venv/
+__pycache__/
+*.pyc
+logs/
+allure-results/
+allure-report/
+.pytest_cache/
+
+# ===== 补充：Python 通用 =====
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+
+# ===== 补充：敏感信息 =====
+.env
+.env.*
+*.local
+
+# ===== 补充：IDE / 编辑器 =====
+.idea/          # PyCharm
+.vscode/        # VS Code 工作区配置（如需共享团队配置可保留 .vscode/settings.json）
+*.swp
+*.swo
+
+# ===== 补充：操作系统 =====
+Thumbs.db
+.DS_Store

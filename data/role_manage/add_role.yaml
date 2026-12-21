@@ -1,0 +1,62 @@
+- case_id: add_role_001
+  case_name: 新增角色成功
+  case_type: positive
+  method: POST
+  url: /api/system/role/
+  headers:
+    Content-Type: application/json
+  body:
+    name: "auto_role_{timestamp}"
+    key: "auto_role_key_{timestamp}"
+    status: 0
+    sort: 1
+  expected:
+    status_code: 200
+    code: 2000
+    msg: Create successful
+
+# - case_id: role_manage_002
+#   case_name: 查询指定角色成功_输入初始角色名称
+#   case_type: positive
+#   method: GET
+#   url: /api/system/role/
+#   headers:
+#     Content-Type: application/json
+#   params:
+#     page: 1
+#     limit: 20
+#     name: "{role_name}"
+#   body:
+
+#   expected:
+#     status_code: 200
+#     code: 2000
+#     msg: success
+
+# - case_id: role_manage_003
+#   case_name: 修改指定角色成功
+#   case_type: positive
+#   method: POST
+#   url: /api/system/role/{role_id}/
+#   headers:
+#     Content-Type: application/json
+#   params:
+#   body:
+#     sort: "{role_sort}"
+#     status: "{role_status}"
+#     id: "{role_id}"
+#     modifier_name: "{role_modifier_name}"
+#     creator_name: "{role_creator_name}"
+#     create_datetime: "{role_create_datetime}"
+#     update_datetime: "{role_update_datetime}"
+#     users: []
+#     description: "{role_description}"
+#     modifier: "{role_modifier}"
+#     dept_belong_id: "{role_dept_belong_id}"
+#     name: "{role_name}"
+#     key: "{role_key}"
+#     creator: "{role_creator}"
+#   expected:
+#     status_code: 200
+#     code: 2000
+#     msg: Update successful

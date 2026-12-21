@@ -1,0 +1,35 @@
+- case_id: login_001
+  case_name: 登录成功_正确账号密码
+  case_type: positive
+  module: 登录
+  story: 登录成功_正确账号密码
+  method: POST
+  url: /api/login/
+  headers:
+    Content-Type: application/json
+  body:
+    username: superadmin
+    password: a66abb5684c45962d887564f08346e8d
+    captcha: ""
+  expected:
+    status_code: 200
+    code: 2000
+    msg: Request successful
+
+- case_id: login_002
+  case_name: 登录失败_密码错误
+  case_type: negative
+  module: 登录
+  story: 登录失败_密码错误
+  method: POST
+  url: /api/login/
+  headers:
+    Content-Type: application/json
+  body:
+    username: superadmin
+    password: wrongpassword
+    captcha: ""
+  expected:
+    status_code: 200
+    code: 4000
+    msg: Username/password incorrect. Account will be locked after 4999 failed attempts~
