@@ -1,14 +1,14 @@
 ---
 name: git-save
-description: 一键保存推送流程：前置检查 → 询问要合并到 main 的分支 → 按项目现状更新 README（含变更记录追加）→ 生成提交信息初稿给用户确认（不加 Co-Authored-By 行）→ 推送安全检查并推送到远程仓库（GitHub/Gitee）→ 输出摘要。当用户说 git-save、提交并推送、推送并提交、保存代码、合并推送、推送代码时使用。
-argument-hint: [可选：要合并到 main 的分支名；不填则列出本地分支询问用户]
+description: 一键保存推送流程：前置检查 → 询问要合并到 master 的分支 → 按项目现状更新 README（含变更记录追加）→ 生成提交信息初稿给用户确认（不加 Co-Authored-By 行）→ 推送安全检查并推送到远程仓库（GitHub/Gitee）→ 输出摘要。当用户说 git-save、提交并推送、推送并提交、保存代码、合并推送、推送代码时使用。
+argument-hint: [可选：要合并到 master 的分支名；不填则列出本地分支询问用户]
 user-invocable: true
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 ---
 
 # git-save · 合并并推送保存
 
-把当前项目代码合并到 main、更新 README、推送到 GitHub 的一键流程。执行真实的 git 操作（本机 GitHub 已配置走 443 端口，git 命令直接可用）。
+把当前项目代码合并到 master、更新 README、推送到远程仓库（GitHub/Gitee）的一键流程。执行真实的 git 操作（本机 GitHub 已配置走 443 端口，git 命令直接可用）。
 
 ## 执行流程
 
@@ -16,13 +16,13 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 
 1. 定位仓库根目录：`git rev-parse --show-toplevel`，之后所有 git 命令都在根目录执行。
 2. `git status` 检查工作区：有未提交的改动 → 列出文件，询问用户怎么处理（先提交 / 一并纳入本次提交 / 放弃）。
-3. `git fetch origin` 后对比本地与远程（`git status -sb`、`git log origin/main..main`），向用户报告领先/落后情况。
+3. `git fetch origin` 后对比本地与远程（`git status -sb`、`git log origin/master..master`），向用户报告领先/落后情况。
 
 ### 第 2 步：合并分支（每次询问用户）
 
-1. `git branch` 列出本地分支，询问用户指定要合并到 main 的分支（$ARGUMENTS 给了分支名就直接用；用户说"不合并"也可跳过本步）。
-2. 当前已在 main 且没有其他分支 → 自动跳过本步。
-3. `git checkout main` → `git pull --rebase origin main` 同步远程。
+1. `git branch` 列出本地分支，询问用户指定要合并到 master 的分支（$ARGUMENTS 给了分支名就直接用；用户说"不合并"也可跳过本步）。
+2. 当前已在 master 且没有其他分支 → 自动跳过本步。
+3. `git checkout master` → `git pull --rebase origin master` 同步远程。
 4. `git merge <用户指定的分支>` 合并。
 5. 冲突处理：立即停下，用 `git diff --name-only --diff-filter=U` 列出冲突文件，让用户手动解决；绝不自动 force、绝不自动丢弃任何一方的改动。用户解决并 `git add` 后再继续。
 
@@ -48,8 +48,8 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 1. 扫描待提交文件：`.env`、`id_rsa`、`*.pem`、含明文密码/token 的配置 → 发现立即停下并警告，不得提交。
 2. 确认 `.gitignore` 覆盖了 venv/、__pycache__/、logs/、allure-results/、.pytest_cache/ 等本地产物目录，未覆盖的先补上。
 3. `git commit`。
-4. 按用户要求推送：GitHub 用 `git push origin main`；Gitee 用 `git push gitee main:master`（本仓库 Gitee 远程名 `gitee`，Gitee 端默认分支是 master）。用户没指定时询问推送哪些远程。
-5. push 被拒（远程有新提交）：`git pull --rebase origin main` 后重试；仍不行、必须 force 时：先记录旧 commit 号 → 明确告知用户并获得确认 → 用 `git push --force-with-lease origin main`。
+4. 按用户要求推送：GitHub 用 `git push origin master`；Gitee 用 `git push gitee master`（本仓库已统一使用 master 分支，Gitee 远程名 `gitee`）。用户没指定时询问推送哪些远程。
+5. push 被拒（远程有新提交）：`git pull --rebase origin master` 后重试；仍不行、必须 force 时：先记录旧 commit 号 → 明确告知用户并获得确认 → 用 `git push --force-with-lease origin master`。
 6. 推送后用 `git ls-remote --symref origin HEAD` 验证远程已更新到新 commit。
 
 ### 第 6 步：输出摘要
