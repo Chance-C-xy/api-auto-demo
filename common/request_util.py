@@ -3,8 +3,9 @@ import requests
 import allure
 from common.logger import logger
 import time
-
-BASE_URL = "http://127.0.0.1:8000"
+import os
+# BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
 
 def send_request(method, url, headers=None, params=None, json_data=None, data=None, **kwargs):
     full_url = BASE_URL + url

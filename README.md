@@ -2,7 +2,7 @@
 
 基于 **pytest + requests + PyYAML + Allure** 的接口自动化测试框架 Demo。
 
-被测对象是本地运行的服务 `http://127.0.0.1:8000`（JWT 鉴权，登录接口 `/api/login/`），当前覆盖登录、用户信息、角色管理（增删改查）三类接口。`BASE_URL` 在 [common/request_util.py](common/request_util.py) 中配置，跑用例前请先启动被测后端服务。
+被测对象是本地运行的服务 `http://127.0.0.1:8000`（JWT 鉴权，登录接口 `/api/login/`），当前覆盖登录、用户信息、角色管理（增删改查）三类接口。`BASE_URL` 在 [common/request_util.py](common/request_util.py) 中配置，支持通过环境变量 `API_BASE_URL` 覆盖（默认 `http://127.0.0.1:8000`，例如 `API_BASE_URL=http://192.168.1.100:8000 pytest`），跑用例前请先启动被测后端服务。
 
 ---
 
@@ -12,7 +12,10 @@
 api-auto-demo/
 ├── pytest.ini                    # pytest 配置（pythonpath、日志、默认参数）
 ├── requirements.txt              # 依赖清单（pip freeze 完整快照）
+├── .gitignore                    # Git 忽略规则（venv、日志、报告等本地产物）
 ├── first_req.py                  # 入门示例脚本：手动发请求、体验封装方法
+├── .claude/                      # Claude Code 项目级配置
+│   └── skills/                   # 项目级 skills：git-save（合并推送）、comments-check（注释检查）
 ├── common/                       # 公共层
 │   ├── __init__.py
 │   ├── logger.py                 # 日志：控制台 + 滚动文件（logs/test.log，5MB×3 个）
@@ -327,3 +330,11 @@ finally:
 - 控制台实时输出（配合 `pytest.ini` 的 `log_cli = true`）；
 - 同时写入 `logs/test.log`，滚动文件（单文件 5MB，保留 3 个历史），避免日志无限膨胀；
 - `send_request` 会记录每次请求的 URL、参数、状态码、耗时和响应片段（超过 500 字符截断）。
+
+---
+
+## 变更记录
+
+| 日期 | 变更内容 |
+|---|---|
+| 2026-12-25 | 新增项目级 skills（git-save、comments-check）；BASE_URL 支持 API_BASE_URL 环境变量覆盖 |
