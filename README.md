@@ -16,6 +16,8 @@ api-auto-demo/
 ├── first_req.py                  # 入门示例脚本：手动发请求、体验封装方法
 ├── .claude/                      # Claude Code 项目级配置
 │   └── skills/                   # 项目级 skills：git-save（合并推送）、comments-check（注释检查）
+├── docker/                       # 容器化构建
+│   └── Dockerfile                # Jenkins 自定义镜像（Python3/venv/git + 北京时区）
 ├── common/                       # 公共层
 │   ├── __init__.py
 │   ├── logger.py                 # 日志：控制台 + 滚动文件（logs/test.log，5MB×3 个）
@@ -323,6 +325,24 @@ finally:
 
 ---
 
+## 7. Jenkins 构建（Docker）
+
+Jenkins 使用自定义镜像构建，包含 Python3/venv/git/时区配置，Dockerfile 见 [docker/Dockerfile](docker/Dockerfile)。
+
+构建命令：
+
+```bash
+docker build -t my-jenkins:lts .
+```
+
+新镜像启动命令：
+
+```bash
+docker run -d --name jenkins -p 8081:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home --dns 223.5.5.5 --dns 114.114.114.114 --add-host host.docker.internal:host-gateway --restart unless-stopped my-jenkins:lts
+```
+
+---
+
 ## 附：日志
 
 运行日志由 [common/logger.py](common/logger.py) 统一管理：
@@ -338,3 +358,4 @@ finally:
 | 日期 | 变更内容 |
 |---|---|
 | 2026-12-25 | 新增项目级 skills（git-save、comments-check）；BASE_URL 支持 API_BASE_URL 环境变量覆盖 |
+| 2026-12-26 | 新增 Jenkins 自定义镜像（docker/Dockerfile）及构建启动说明 |
